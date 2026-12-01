@@ -224,6 +224,7 @@
             scores[k] != null ? `<span class="b">Band ${esc(scores[k])}</span>` : ""
           }</div><div class="body">`;
         if (f.summary) html += `<div class="summary">${esc(f.summary)}</div>`;
+        if (f.audio_note) html += `<div class="summary" style="font-style:italic">Note: ${esc(f.audio_note)}</div>`;
         if (Array.isArray(f.strengths) && f.strengths.length) {
           html += `<div class="grp-title s">Strengths</div>`;
           for (const it of f.strengths) {

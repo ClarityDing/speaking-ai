@@ -562,6 +562,10 @@ def run_speech_super_assessment(audio_file_path):
                 f"could not be aligned with the audio"
             }
 
+        # SpeechSuper's own audio checks (e.g. 1004 "Audio noisy!"). Returned
+        # beside the report for the caller to pop; NOT part of the report the
+        # prompts read, so adding it cannot move any score.
+        report_dict["audio_warnings"] = result_data["result"].get("warning") or []
         return report_dict
 
     except Exception as e:

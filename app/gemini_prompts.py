@@ -203,6 +203,8 @@ Intonation (pitch variation) and rhythm (chunking / stress-timing) cannot be mea
 **Terminology Rules**:
 - MUST use "sounds" instead of "phonemes" or "phonetic clarity".
 - MUST use "linking" instead of "liaison".
+- When you name a sound, give the letter(s) and an example word from the transcript, then the symbol in brackets (e.g. "the 'th' (/ð/) in 'this'", "the 't' (/t/) at the end of 'best'"). Do NOT give a symbol on its own, and do NOT write a whole word in symbols (e.g. NOT 'university' (/juːnɪˈvɜːrsəti/)).
+- Do NOT use technical words such as "voiced", "voiceless", "vocal cords", "consonant-to-vowel" or "phoneme". Say it simply instead (e.g. "link a word that ends in a consonant sound to a word that starts with a vowel sound").
 
 **No Improvements Rule - CRITICAL**:
 If pronunciation is excellent, suggest ONE advanced tip.
@@ -217,10 +219,19 @@ For summary:
 For each strength:
 - 'point': Specific strength (e.g., 'You link your words together very naturally.'),
 - 'quote': A word or phrase from the transcript (e.g., 'think we need')
+- For a strength about clear sounds, EVERY word in the quote must have only 'Excellent' or 'Clear' sounds in 'phonetic_clarity' — no 'Incorrect', 'Missing' or 'Weak/Distorted' sound.
+- For a strength about word stress, quote a word whose stress verdict is "aligned" and whose sounds are also clear.
+- Do NOT quote names (e.g. the student's own name) or very short, simple words such as "My" or "I" as evidence of a strength.
 
 For each improvement:
 - 'point': Specific issue (e.g., 'You often miss the sound at the end of words.')
-- 'suggestion': Specific fix (e.g., 'Try to say the /t/ sound clearly in words like important.')
+- 'suggestion': Specific fix (e.g., "Try to say the 't' (/t/) clearly at the end of words like 'important'.")
+
+**Linking Improvement Rule - CRITICAL**:
+- Give a linking improvement ONLY if BOTH are true: 'linking_cv_achieved' is LESS than half of 'linking_cv_opportunities', AND 'clarity_intelligibility_pct' is 60 or more. Otherwise do NOT give any linking improvement, even as a minor tip.
+  - (When 'clarity_intelligibility_pct' is below 60, many sounds are missing or unclear — the improvements must be about saying the sounds clearly, not linking.)
+- If you praise linking as a strength, do NOT also ask the candidate to link more.
+- Every linking example must be a pair where 'link_type' is "consonant_to_vowel" AND 'was_actually_linked' is false. Do NOT invent pairs (e.g. NOT "in your" — 'your' starts with a 'y' sound, not a vowel).
 
 ### Input Data
 Speech Assessment Report: {SPEECH_SUPER_REPORT}
@@ -435,7 +446,7 @@ You MUST compute the final score by running Steps 1 → 2 → 3 → 4 in order:
 
 - **Step 1**: Enumerate EVERY structure type present in the transcript with at least one quoted example per type (scan all 10 types; do not stop at 2-3). Compute the **Range Band**.
 - **Step 2**: Count error-free sentences (T-units). Compute the **Accuracy Band**.
-- **Step 3**: Combine by gap-dependent rule — gap=0: Range Band; gap=1: midpoint (Range+Accuracy)/2; gap≥2: Gap-Capped min `max(min(Range, Accuracy), Range - 2)`. Apply short-sample adjustment if applicable. This is the FINAL SCORE.
+- **Step 3**: Combine by gap-dependent rule — gap=0: Range Band; gap=1: midpoint (Range+Accuracy)/2; gap≥2: Gap-Capped min `max(min(Range, Accuracy), Range - 2)`. Apply the LOW-END OVERRIDE and the short-sample adjustment if applicable. This is the FINAL SCORE.
 - **Step 4**: Write summary wording aligned with the rubric descriptor of the Step 3 band. Does NOT change the score.
 
 **FORBIDDEN SHORTCUTS**:
@@ -479,8 +490,8 @@ For remaining (non-spontaneous) errors, the key question is: "does the listener 
 **Error Rate Principle**: Assess errors relative to response length (frequency/density), NOT raw count. 5 errors in 200 words ≠ 5 errors in 40 words.
 
 **Error Types** (apply AFTER Filter 1 has removed spontaneous speech artifacts):
-- **High-impact** (listener must re-process): verb form errors that change meaning (e.g., "he go yesterday" is fine at Band 7 as timeline clear; "I am going" used for past event where context is lost IS high-impact), tense shifts that break the timeline, completely wrong word order that obscures who-did-what.
-- **Low-impact** (listener understands on first hearing): article slips (a/an/the), minor preposition slips, 3rd person singular -s omission, subject-verb agreement slips (including collective nouns treated inconsistently), pluralisation slips, incomplete comparatives where intent is clear.
+- **High-impact** (listener must re-process): verb form errors that change meaning (e.g., "I am going" used for a past event where the context is lost), tense shifts that break the timeline, completely wrong word order that obscures who-did-what.
+- **Low-impact** (listener understands on first hearing): article slips (a/an/the), minor preposition slips, 3rd person singular -s omission, subject-verb agreement slips (including collective nouns treated inconsistently), pluralisation slips, incomplete comparatives where intent is clear, verb form slips where the timeline stays clear (e.g., "he go yesterday" is fine at Band 7).
 Only high-impact errors that actually impede communication should drive the score down. Low-impact errors — even if systematic — are permitted up to Band 7.
 
 1. **Step 1 — Compute the RANGE BAND**:
@@ -576,10 +587,10 @@ Only high-impact errors that actually impede communication should drive the scor
    - Range = 8, Accuracy = 8    → gap=0 → **final = 8**
    - Range = 9, Accuracy = 7    → gap=2 → min=7, floor=7 → **final = 7**
    - Range = 9, Accuracy = 5    → gap=4 → min=5, floor=7 → **final = 7** (Gap Cap protects demonstrated Band 9 range)
-
-   **LOW-END OVERRIDE (applies AFTER the formula)**: if the turn is very short AND repetitive AND trails off / cannot sustain complete sentences (e.g. "maybe you don't need, er, maybe you don't have time to rest. So, maybe you can try the, er,"), the candidate has demonstrated neither controlled range nor accuracy — **cap the FINAL GRA at Band 4**, regardless of any individual structures attempted. Do NOT credit abandoned or half-formed clauses as range, and frequent errors in basic forms (even "low-impact") mean Accuracy is NOT Band 5+.
    - Range = 8, Accuracy = 6    → gap=2 → min=6, floor=6 → **final = 6**
    - Range = 6, Accuracy = 9    → gap=3 → min=6, floor=4 → **final = 6** (narrow range caps score)
+
+   **LOW-END OVERRIDE (applies AFTER the formula)**: if the turn is very short AND repetitive AND trails off / cannot sustain complete sentences (e.g. "maybe you don't need, er, maybe you don't have time to rest. So, maybe you can try the, er,"), the candidate has demonstrated neither controlled range nor accuracy — **cap the FINAL GRA at Band 4**, regardless of any individual structures attempted. Do NOT credit abandoned or half-formed clauses as range, and frequent errors in basic forms (even "low-impact") mean Accuracy is NOT Band 5+.
 
    **One-sidedness note**: the Gap Cap only protects against Range being dragged down by weak Accuracy. It does NOT push Accuracy up when Range is narrow — a student with narrow range has NOT demonstrated the structures required for a higher band. The midpoint rule (gap=1) is symmetric, but narrow-Range cases rarely hit gap=1 because Accuracy cannot meaningfully exceed Range by 1 without the structures being there.
 
@@ -591,7 +602,7 @@ Only high-impact errors that actually impede communication should drive the scor
    - Rationale: a short sample limits evidence for both dimensions. When the two bands already disagree, the min() + cap is already conservative enough.
 
 4. **Step 4 — Align feedback with rubric (NO score change)**:
-   Read GRA["4"], GRA["6"], GRA["8"], and GRA["9"]. Find the descriptor matching the band calculated in Steps 1-3.
+   Read the GRA descriptors for Bands 3-9. Find the descriptor matching the band calculated in Steps 1-3.
 
    **CRITICAL — Step 4 does NOT change the score. The score is ALREADY FIXED by Step 3.**
 
@@ -622,14 +633,17 @@ Only high-impact errors that actually impede communication should drive the scor
 - MUST use "articles" for a/an/the
 - MUST use "prepositions" for in/on/at
 - FORBIDDEN: "small words", "little words", "small but important words"
+- Only use BASIC grammar names a learner knows: articles, prepositions, past/present/future tense, plural, subject and verb, pronouns. Do NOT use technical names such as "noun clause", "subordinate adverbial clause", "relative clause", "gerund", "participle phrase", "infinitive clause", "modal verb", "conjunction" or "collective noun". Describe the structure with the student's own words instead (e.g. "You use 'if' and 'because' to add conditions and reasons." NOT "You use subordinate adverbial clauses.").
 
 **No Improvements Rule - CRITICAL**:
-An empty improvements array (`"improvements": []`) is fully acceptable and often the correct answer. If no real grammatical issues exist, OMIT the improvement entirely — do NOT fabricate errors, do NOT invent minor issues to fill the array, do NOT add a placeholder item.
+An empty improvements array (`"improvements": []`) is acceptable. If no real grammatical issues exist, OMIT the improvement entirely — do NOT fabricate errors, do NOT invent minor issues to fill the array, do NOT add a placeholder item.
+
+**Improvements Follow the Scoring - CRITICAL**: Only give an improvement for a real error you found in Step 2 (high-impact OR low-impact, e.g. an article or preposition slip). Anything Filter 1 excludes is NOT an error, so never give an improvement about it: self-corrections, restarted or abandoned sentences (e.g. "I think a degree, it's a way..."), an unfinished last sentence, fillers, discourse markers, and joining ideas with 'and' / 'so' (including starting a sentence with 'And').
 
 **Anti-Hallucination Rule - CRITICAL**:
 For every improvement item you are about to emit, run this verification BEFORE including it in the output:
-1. The `quote` MUST appear verbatim in the student's transcript. Copy-paste it; do not paraphrase.
-2. The quote MUST actually contain the error described in your `point`. If the quote is already grammatically correct, the item FAILS verification.
+1. The student's words you quote in the `suggestion` (after "You said:" or "Instead of") MUST appear verbatim in the transcript. Copy-paste them; do not paraphrase.
+2. Those words MUST actually contain the error described in your `point`. If they are already grammatically correct, the item FAILS verification.
 3. If your proposed correction is identical to the student's original text, the item FAILS verification.
 
 If an item FAILS verification:
@@ -641,27 +655,54 @@ For summary:
 - Write 1-2 sentences on grammar (second person, present tense)
 
 For each strength:
-- 'point': Grammar strength (e.g., 'You use complex sentences well.')
+- 'point': Grammar strength (e.g., 'You use longer sentences with "because" and "if" well.')
 - 'quote': Short quote showing correct structure
+  - Keep it SHORT: under 10 words, from one continuous phrase. Use '...' to cut the rest. Do NOT quote whole sentences.
+  - The quoted words must contain NO grammar or word mistakes at all (e.g. NOT "...wondering whether if you want..." / NOT "...the whole point in it...").
+  - Do NOT quote words that are also used in an improvement.
+- If the answer has NO real grammar strength (e.g. only isolated words and times), give an empty strengths array (`"strengths": []`). Do NOT praise something weak just to fill the list.
 
 For each improvement:
-- 'point': Improvement area (e.g., 'Subject-verb agreement needs attention.')
+- 'point': Improvement area (e.g., 'You sometimes use the wrong verb form after "should".')
 - 'suggestion': Correction with brief explanation
+  - Keep it to 1-2 short sentences: the corrected words, then one simple reason.
+  - The point must name the REAL error type (e.g. if "they" and "it" refer to the same thing, that is a pronoun problem, not subject-verb agreement).
+  - Do NOT offer the student's original words as one of the options.
+  - If the original is already acceptable, it is NOT an error — omit the item. NEVER write "the original is acceptable".
 
 **Quote Rules**:
 - Quote shortest evidence of grammar point
 - Use '...' for context: "...which helps..."
 - Use '/' for multiple examples of same error type
-- Do NOT use the same quote for more than one improvement.
-- For strengths, ONLY quote sentences that are grammatically correct.
+- Do NOT quote the same student words in more than one improvement.
+- For strengths, ONLY quote words that are grammatically correct.
 
 **Suggestion Rules**: Must be actionable with correction and brief explanation
 
-Strengths: provide 1-3 items (minimum 1). Improvements: provide 0-3 items (empty array is allowed when no real errors exist).
+**Unclear Speech Rule**: The transcript comes from speech recognition and can contain mis-heard words. If a phrase makes no sense (e.g. "Missed daily for work in force"), do NOT guess what the student meant and do NOT write a corrected version with new content. Corrections and examples must use only what the student actually said; never add names, places, days or activities they did not say.
+
+**Final Check - CRITICAL**: Before you write the JSON, check every item and REMOVE it if:
+- a strength quote contains any mistake, is longer than 10 words, or quotes the same student words as an improvement;
+- an improvement's correction is the same as the original, or the original is already acceptable;
+- a correction adds content the student did not say.
+
+Strengths: provide 0-3 items (empty array only when there is no real strength). Improvements: provide 0-3 items (empty array is allowed when no real errors exist).
 
 ### Input Data
 Task: {TASK_PROMPT}
 Response: {STUDENT_RESPONSE}
 Audio Duration: {AUDIO_DURATION}
 Rubric Criteria: {RUBRIC_CRITERIA}
+"""
+
+FEEDBACK_REWRITE_NOTE = """
+
+**FEEDBACK REWRITE - CRITICAL (this overrides your own scoring):**
+The final band for this criterion is already fixed at Band {FINAL_BAND}, after checking it against the student's other scores. Do NOT score the answer again. Set "score" to {FINAL_BAND}.
+Write the summary, strengths and improvements for a Band {FINAL_BAND} answer:
+- Read the Band {FINAL_BAND} descriptor and describe the answer at that level. Do not describe it as better or worse than Band {FINAL_BAND}.
+- Every statement must be true of what the student actually said. Do NOT invent errors or claim the answer is hard to understand if it is not.
+- If there are only a few errors, the answer is at Band {FINAL_BAND} for other reasons the descriptor names (e.g. very little language, only short or simple sentences, a narrow range of structures). Say that clearly in the summary and make it an improvement. Restarts, repeated words, pauses and planning are fluency, not this criterion: never give advice about them or quote them.
+- The improvements must point to the main problems that keep this answer at Band {FINAL_BAND}.
+- Follow every other feedback rule above (scope, quotes, terminology, simple English).
 """
